@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Submitted</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+        }
+
+        .popup {
+            width: 420px;
+            margin: 150px auto;
+            padding: 35px;
+            border: 2px solid #7b2cbf;
+            border-radius: 10px;
+            text-align: center;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            color: #7b2cbf;
+        }
+
+        button {
+            background-color: #7b2cbf;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 25px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a189a;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="popup">
+
+    <h1>✓ Application Submitted!</h1>
+
+    <p>
+        Your application for
+        <strong>{{ job.title }}</strong>
+        at
+        <strong>{{ job.company }}</strong>
+        has been submitted successfully.
+    </p>
+
+    <button onclick="window.location.href='{% url 'job_list' %}'">
+        OK
+    </button>
+
+</div>
+
+</body>
+</html>

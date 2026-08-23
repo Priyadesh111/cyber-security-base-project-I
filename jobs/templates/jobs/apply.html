@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply for Job</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: white;
+            color: black;
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .job-info {
+            border: 2px solid #7b2cbf;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 180px;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 2px solid #7b2cbf;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 15px;
+            color: black;
+            background-color: white;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 22px;
+            background-color: #7b2cbf;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a189a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #7b2cbf;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Apply for Job</h1>
+
+    <div class="job-info">
+        <h2>{{ job.title }}</h2>
+
+        <p><strong>Company:</strong> {{ job.company }}</p>
+        <p><strong>Location:</strong> {{ job.location }}</p>
+        <p><strong>Salary:</strong> {{ job.salary }}</p>
+
+        <p><strong>Description:</strong></p>
+        <p>{{ job.description }}</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label for="cover_letter">
+            <strong>Cover Letter</strong>
+        </label>
+
+        <br><br>
+
+        <textarea
+            id="cover_letter"
+            name="cover_letter"
+            placeholder="Write your cover letter here..."
+            required
+        ></textarea>
+
+        <br>
+
+        <button type="submit">Submit Application</button>
+    </form>
+
+    <a class="back" href="{% url 'job_list' %}">
+        ← Back to Available Jobs
+    </a>
+
+</div>
+
+</body>
+</html>
