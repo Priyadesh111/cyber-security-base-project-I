@@ -38,9 +38,6 @@ def apply_job(request, job_id):
         return redirect("job_list")
 
     if request.method == "POST":
-
-        # FLAW 5: A04 - Applications can be submitted after deadline.
-
         cover_letter = request.POST.get("cover_letter")
 
         Application.objects.create(
@@ -61,24 +58,6 @@ def apply_job(request, job_id):
         "jobs/apply.html",
         {"job": job}
     )
-
-
-# FIX: Reject applications submitted after the deadline.
-
-# from django.utils import timezone
-
-# if (
-#     job.application_deadline
-#     and timezone.now() > job.application_deadline
-# ):
-#     messages.error(
-#         request,
-#         "Applications for this job are closed."
-#     )
-#     return redirect(
-#         "job_detail",
-#         job_id=job.id
-#     )
 
 
 @login_required
@@ -141,3 +120,4 @@ def application_detail(request, application_id):
 #     id=application_id,
 #     student=request.user
 # )
+
